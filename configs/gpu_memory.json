@@ -1,0 +1,9 @@
+{
+  "scripts": ["evaluate.py", "evaluate_qwen25_fixed.py", "evaluate_supplementary.py", "evaluate_abcd.py"],
+  "defer_while_locked": {
+    "evaluate_qwen25_fixed.py": "qwen3vl-cd-v1.priority.lock",
+    "evaluate_abcd.py": "qwen3vl-cd-v1.priority.lock"
+  },
+  "reserve_percent": 10,
+  "job_budget_mib": 20480
+}

@@ -1,0 +1,52 @@
+{
+  "dataset": {
+    "repo": "JoeLeelyf/OVO-Bench",
+    "annotation_git_revision": "c34093f9a072d93f9e1c6b923446dfba71f4528e",
+    "annotation_sha256": "dc4a90daf26764dc8ab8b228ea4af864ba2ea50c2833ead8c9af6573f78ccf97",
+    "reference_annotation_sha256_crlf": "008d218a5390fc9ece39d73ac3229a85e796044ecae2ecb4fa772e3b3bace396",
+    "video_archive_revision": "fec29e3385747b5642d995370143ba92d2819bd2",
+    "primary_tasks": ["OJR", "OCR", "ACR", "ATR", "STU", "FPD"],
+    "secondary_tasks": ["EPM", "ASI"],
+    "archive_kind": "src_videos",
+    "time_basis": "source display PTS minus container presentation start"
+  },
+  "protocol": {
+    "name": "uniform_history",
+    "recent_seconds": 8,
+    "recent_target_offsets_seconds": [-7, -6, -5, -4, -3, -2, -1, 0],
+    "history_frames": 32,
+    "history_target_rule": "temporal midpoint strata with the nearest admissible unique PTS",
+    "smoke_per_primary_task": 5
+  },
+  "primary_model": {
+    "id": "Qwen/Qwen3-VL-8B-Instruct",
+    "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "dtype": "bfloat16",
+    "attention": "sdpa",
+    "do_sample_frames": false,
+    "video_resize_budget_pixels_per_frame": 200704,
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 16
+  },
+  "other_verified_model_revisions": {
+    "Qwen/Qwen2.5-VL-7B-Instruct": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+    "OpenGVLab/InternVL3-8B": "853e3a797a661694b1b8ece0cb72dc2b23e3dac9",
+    "lmms-lab/LLaVA-Video-7B-Qwen2": "013210b3aff822f1558b166d39c1046dd109520f"
+  },
+  "statistics": {
+    "primary_scorer": "OVOBenchOfflineScore.calculate_score_backward_realtime",
+    "cluster": "original_video_path",
+    "bootstrap_repetitions": 5000,
+    "bootstrap_seed": 20261210
+  },
+  "server_environment": {
+    "python": "3.10.8",
+    "torch": "2.7.1+cu126",
+    "torchvision": "0.22.1+cu126",
+    "transformers": "5.13.1",
+    "av": "17.1.0",
+    "huggingface_hub": "1.33.0",
+    "nvidia_driver": "580.196.07"
+  }
+}
